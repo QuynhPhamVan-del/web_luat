@@ -11,6 +11,14 @@
     var camnhan = ViewData["camnhan"] as List<web_luat.Models.tbl_CamNhan>;
     var lstMoiNhat = ViewData["lstMoiNhat"] as List<web_luat.Models.tbl_Post>;
     var lst = ViewData["lst"] as List<web_luat.Models.tbl_Post>;
+    <style>
+        .about-img {
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: 500px;
+        }
+    </style>
 }
 
 <section class="mv-hero-slider">
@@ -120,7 +128,7 @@
             </div>
             <div class="col-lg-6">
                 <div class="row g-3">
-                <img src="~/css-moi/giamdoc.jpg" alt="" loading="lazy"/>
+                    <img src="~/css-moi/giamdoc.jpg" alt="" loading="lazy" />
                 </div>
             </div>
         </div>
@@ -150,7 +158,7 @@
                         <div class="commitment-item-header d-flex align-items-center mb-3">
                             <!-- Icon tròn màu vàng -->
                             <div class="commitment-icon-circle me-3">
-                           <img src="@item.Icon" alt="" loading="lazy" style="width:50%"/>
+                                <img src="@item.Icon" alt="" loading="lazy" style="width:50%" />
                             </div>
                             <!-- Tiêu đề chữ in hoa -->
                             <h3 class="commitment-item-title m-0">@item.TieuDe.ToUpper()</h3>
@@ -288,6 +296,8 @@
 </section>
 
 @section scripts {
+    <script src="~/css-moi/script.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>

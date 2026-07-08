@@ -59,6 +59,48 @@ namespace web_luat.Areas.Admin.Controllers
             ViewBag.isNoiBat = isNoiBat == true ? 1 : 0;
             return View(books.ToPagedList(pageNumber, pageSize));
         }
+        public ActionResult Index2(int? page, string Keyword = "", int IdChuyenMuc = 0, bool isTrash = false, bool isNoiBat = false)
+        {
+            var id = Convert.ToInt32(Session["UserId"].ToString());
+            var lstCM = db.tbl_ChuyenMuc.Where(g => g.IsDelete == false).ToList();
+            ViewData["loaitin"] = lstCM;
+            var list = db.tbl_Post.Where(g => g.IsDelete == isTrash && g.IsActive == false && g.IdUser==id).OrderByDescending(g => g.NgayPhatHanh).AsQueryable();
+            if (IdChuyenMuc > 0)
+            {
+                list = list.Where(g => g.IdChuyenMuc == IdChuyenMuc);
+            }
+            if (!string.IsNullOrEmpty(Keyword))
+            {
+                list = list.Where(g => g.TieuDe.ToLower().Contains(Keyword.ToLower()));
+            }
+            if (isNoiBat == true)
+            {
+                list = db.tbl_Post.Where(g => g.IsNoiBat == true);
+            }
+            if (page == null) page = 1;
+            IOrderedQueryable<tbl_Post> books;
+
+            if (isNoiBat)
+            {
+                books = list
+                    .OrderBy(g => g.STTUuTien == null)
+                    .ThenBy(g => g.STTUuTien)
+                    .ThenByDescending(g => g.NgayPhatHanh);
+            }
+            else
+            {
+                books = list
+                    .OrderByDescending(g => g.NgayPhatHanh);
+            }
+            int pageSize = 10;
+            int pageNumber = (page ?? 1);
+            ViewBag.pageNumber = page;
+            ViewBag.total = list.Count();
+            ViewBag.IdChuyenMuc = IdChuyenMuc;
+            ViewBag.Keyword = Keyword;
+            ViewBag.isNoiBat = isNoiBat == true ? 1 : 0;
+            return View(books.ToPagedList(pageNumber, pageSize));
+        }
         public JsonResult GetTags(string q)
         {
             q = (q ?? "").Trim().ToLower();
@@ -175,7 +217,6 @@ namespace web_luat.Areas.Admin.Controllers
         {
             try
             {
-
                 var f = Request.Files["file"];
                 if (f != null && f.ContentLength > 0)
                 {
@@ -184,36 +225,56 @@ namespace web_luat.Areas.Admin.Controllers
                     f.SaveAs(UploadPath);
                     banner.Image = "/Upload/TinTuc/" + FileName;
                 }
+
                 banner.IdUser = Convert.ToInt32(Session["Id"].ToString());
                 var dem = db.QuyTrinhDuyets.Count();
 
-                banner.NgayPhatHanh = DateTime.Now;
+                // Kiểm tra xem người dùng có chọn ngày từ giao diện không, nếu không mới lấy thời gian hiện tại
+                if (banner.NgayPhatHanh == null)
+                {
+                    banner.NgayPhatHanh = DateTime.Now;
+                }
+
                 banner.View = 0;
-                banner.TacGia = Session["HoTen"].ToString();
+                banner.TacGia = Session["HoTen"] != null ? Session["HoTen"].ToString() : (banner.TacGia ?? "Ẩn danh");
                 banner.IsDelete = false;
-                banner.IsActive = false; // chưa public
+                banner.IsActive = false; // Chưa public
                 if (dem == 0)
                 {
                     banner.IsActive = true;
                 }
+
                 db.tbl_Post.Add(banner);
                 db.SaveChanges();
-                var stt = Convert.ToInt32(Request["stt"]);
+
+                // 👉 ĐOẠN SỬA ĐỂ TRÁNH LỖI KHI KHÔNG CHỌN CHUYÊN MỤC
+                int stt = 0;
+                if (Request["stt"] != null)
+                {
+                    int.TryParse(Request["stt"].ToString(), out stt);
+                }
+
                 for (int i = 1; i <= stt; i++)
                 {
-                    var IdChuyenMuc = 0;
-                    IdChuyenMuc = Convert.ToInt32(Request.Form["IdChuyenMuc_" + i]);
-
-                    if (IdChuyenMuc > 0 )
+                    string formKey = "IdChuyenMuc_" + i;
+                    // Kiểm tra xem trường input này có tồn tại trong Form dữ liệu gửi lên không (tránh trường hợp bấm Xóa bớt)
+                    if (Request.Form[formKey] != null)
                     {
-                        tbl_Post_Category m = new tbl_Post_Category();
-                        m.IdPost = banner.ID;
-                        m.IdCategory = IdChuyenMuc;
-                        db.tbl_Post_Category.Add(m);
-                        db.SaveChanges();
+                        int.TryParse(Request.Form[formKey], out int IdChuyenMuc);
+
+                        if (IdChuyenMuc > 0)
+                        {
+                            tbl_Post_Category m = new tbl_Post_Category();
+                            m.IdPost = banner.ID;
+                            m.IdCategory = IdChuyenMuc;
+                            db.tbl_Post_Category.Add(m);
+                        }
                     }
                 }
+                db.SaveChanges(); // Gom nhóm lưu 1 lần duy nhất sau khi chạy xong vòng lặp để tối ưu hiệu năng database
+
                 SaveTags(banner.ID, Tags);
+
                 tbl_Log a = new tbl_Log();
                 a.MoTa = "Thêm mới tin tức: " + banner.TieuDe;
                 a.Controller = "TinTuc";
@@ -222,6 +283,7 @@ namespace web_luat.Areas.Admin.Controllers
                 a.IdUser = Convert.ToInt32(Session["Id"].ToString());
                 db.tbl_Log.Add(a);
                 db.SaveChanges();
+
                 return Json(new { status = true, message = "Thêm mới thành công" }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
@@ -382,8 +444,7 @@ namespace web_luat.Areas.Admin.Controllers
         }
         public ActionResult ChoDuyet(int? page, string Keyword = "", int IdChuyenMuc = 0, bool isTrash = false)
         {
-            if (Session["IdDV"] == null || Session["Id"] == null)
-                return RedirectToAction("Login", "Account");
+      
 
             int IdDV = Convert.ToInt32(Session["IdDV"]);
             int IdUser = Convert.ToInt32(Session["Id"]);
@@ -394,7 +455,7 @@ namespace web_luat.Areas.Admin.Controllers
                           .Select(x => x.IdChuyenMuc);
 
             var lstCM = db.tbl_ChuyenMuc
-                          .Where(x => x.IsDelete == false && (IdDV == 0 || lstId.Contains(x.Id)))
+                          .Where(x => x.IsDelete == false)
                           .ToList();
 
             ViewData["loaitin"] = lstCM;

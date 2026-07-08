@@ -16,7 +16,8 @@
                        new { enctype = "multipart/form-data" }
                        ))
 {
-    <input id="stt" name="stt" hidden />
+    <!-- Cập nhật value="0" làm giá trị khởi tạo gốc ban đầu -->
+    <input id="stt" name="stt" value="0" hidden />
 
     <div class="dialog-model"></div>
     <div class="dialog-content">
@@ -319,6 +320,7 @@
         var tieuDe = $('input[name="TieuDe"]').val();
         var moTa = $('input[name="MoTaNgan"]').val();
         var nguon = $('input[name="Nguon"]').val();
+        var tacGia = $('input[name="TacGia"]').val();
 
         var noiDung = "";
         if (CKEDITOR.instances.NoiDung) {
@@ -329,15 +331,14 @@
             TieuDe: tieuDe,
             MoTaNgan: moTa,
             NoiDung: noiDung,
-            Nguon: nguon
+            Nguon: nguon,
+            TacGia: tacGia
         };
 
-        // 👉 mở tab trước
-        var previewWindow = window.open("https://demo.hvtc.edu.vn/xem-truoc.html", "_blank");
+        // 1. Lưu dữ liệu vào localStorage với một Key định danh riêng
+        localStorage.setItem("MV_LawFirm_Preview_Data", JSON.stringify(data));
 
-        // 👉 gửi data sang tab kia
-        setTimeout(() => {
-            previewWindow.postMessage(data, "https://demo.hvtc.edu.vn");
-        }, 500);
+        // 2. Mở tab xem trước mới theo đúng Route của bạn
+        window.open("/Home/XemTruoc", "_blank");
     }
 </script>

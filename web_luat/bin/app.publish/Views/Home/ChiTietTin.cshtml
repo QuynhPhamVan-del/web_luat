@@ -1,29 +1,40 @@
 ﻿@using System.Globalization
 @model web_luat.Models.tbl_Post
 @{
-    ViewBag.Title = "ChiTietTin";
+    // Cấu hình hiển thị SEO & Dữ liệu Meta động cho bài viết cụ thể này
+    ViewBag.Title = Model.TieuDe + " | Công ty Luật TNHH MV";
     Layout = "~/Views/Shared/_Layout.cshtml";
+
     var lstMoiNhat = ViewData["lstMoiNhat"] as List<web_luat.Models.tbl_Post>;
     var lstIdTag = ViewData["lstIdTag"] as List<web_luat.Models.tbl_Post_Tag>;
     var tag = ViewData["tag"] as List<web_luat.Models.tbl_Tag>;
-    <link href="~/css-moi/style2.css" rel="stylesheet" />
 
+    // Đẩy dữ liệu ra ngoài Layout
+    ViewBag.MetaTitle = Model.TieuDe;
+    ViewBag.MetaDescription = Model.MoTaNgan;
+    ViewBag.MetaUrl = Request.Url.AbsoluteUri;
+
+    // Nếu link ảnh trong DB dạng tương đối (/images/abc.jpg), cộng chuỗi để ra link đầy đủ
+    var baseDomain = Request.Url.GetLeftPart(UriPartial.Authority);
+    ViewBag.MetaImage = Model.Image.StartsWith("http") ? Model.Image : (baseDomain + Model.Image);
+
+    <link href="~/css-moi/style2.css" rel="stylesheet" />
 }
 
 <div class="archive-header-banner text-center text-white">
     <div class="container">
         <span class="archive-subtitle text-uppercase">Trang chủ</span>
         <h1 class="archive-main-title fw-extrabold mt-2">Tin tức</h1>
-        <p class="archive-description mx-auto mt-3 text-secondary">Tìm hiểu về tầm nhìn, sứ mệnh lịch sử và hệ giá trị cốt lõi tạo dựng nên niềm tin vững chắc của Công ty Luật TNHH MV.</p>
+        <p class="archive-description mx-auto mt-3" style="color:#fff!important">Tìm hiểu về tầm nhìn, sứ mệnh lịch sử và hệ giá trị cốt lõi tạo dựng nên niềm tin vững chắc của Công ty Luật TNHH MV.</p>
     </div>
 </div>
 
-<!-- MAIN CONTENT AREA (Bố cục Split 2 cột cao cấp) -->
+<!-- MAIN CONTENT AREA -->
 <main class="main-news-detail-wrapper py-5">
     <div class="container">
         <div class="row g-4 lg-g-5">
 
-            <!-- CỘT TRÁI: NỘI DUNG CHI TIẾT BÀI VIẾT (75% chiều rộng trên PC) -->
+            <!-- CỘT TRÁI: NỘI DUNG CHI TIẾT BÀI VIẾT -->
             <div class="col-lg-8">
                 <article class="news-detail-article bg-white p-4 p-md-5 rounded-4 shadow-sm">
 
@@ -47,36 +58,43 @@
                         @Html.Raw(Model.NoiDung)
                     </div>
 
+                    <!-- NÚT CHIA SẺ FACEBOOK & ZALO PHÍA DƯỚI BÀI VIẾT -->
+                    <div class="article-share-buttons d-flex flex-wrap align-items-center gap-3 mt-4 pt-3 border-top">
+                        <span class="share-title fw-bold text-secondary"><i class="fas fa-share-alt"></i> Chia sẻ bài viết:</span>
+
+                        <!-- Facebook Share Button -->
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=@Server.UrlEncode(Request.Url.AbsoluteUri)"
+                           target="_blank"
+                           class="btn btn-sm text-white d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2"
+                           style="background-color: #1877F2; border: none;">
+                            <i class="fab fa-facebook-f"></i> Facebook
+                        </a>
+
+                        <!-- Zalo Share Button -->
+                        <a href="https://sp.zalo.me/share_ext/pro.php?url=@Server.UrlEncode(Request.Url.AbsoluteUri)"
+                           target="_blank"
+                           class="btn btn-sm text-white d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2"
+                           style="background-color: #0068FF; border: none;">
+                            <i class="fa-solid fa-comment-dots"></i> Zalo
+                        </a>
+                    </div>
+
                     <!-- Thẻ từ khóa Tags bài viết -->
-                    <div class="article-tags-wrapper d-flex flex-wrap gap-2 mt-5 pt-3 border-top">
+                    <div class="article-tags-wrapper d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
                         <span class="tag-title me-2 align-self-center"><i class="fas fa-tags"></i> Từ khóa:</span>
                         @foreach (var item in lstIdTag)
                         {
-                            <a href="/danh-sach-tin-tuc.html?IdTag=@item.TagId" class="tag-link-item">@tag.FirstOrDefault(g=>g.Id==item.TagId).TenTag</a>
-
+                            <a href="/danh-sach-tin-tuc.html?IdTag=@item.TagId" class="tag-link-item">@tag.FirstOrDefault(g => g.Id == item.TagId).TenTag</a>
                         }
                     </div>
                 </article>
             </div>
 
-            <!-- CỘT PHẢI: SIDEBAR THÔNG TIN BỔ TRỢ (25% chiều rộng trên PC) -->
+            <!-- CỘT PHẢI: SIDEBAR THÔNG TIN BỔ TRỢ -->
             <div class="col-lg-4">
                 <aside class="sticky-sidebar-news-detail d-flex flex-column gap-4">
 
-                    <!-- Widget 1: Danh mục kiến thức -->
-                    @*<div class="sidebar-widget bg-white p-4 rounded-4 shadow-sm">
-                        <h3 class="widget-title text-uppercase">Chuyên mục kiến thức</h3>
-                        <ul class="widget-categories-list">
-                            <li><a href="#">Luật Hôn nhân & Gia đình <span class="count-badge">12</span></a></li>
-                            <li><a href="#">Luật Đất đai & Thừa kế <span class="count-badge">18</span></a></li>
-                            <li><a href="#">Luật Doanh nghiệp & Thương mại <span class="count-badge">25</span></a></li>
-                            <li><a href="#">Luật Lao động <span class="count-badge">9</span></a></li>
-                            <li><a href="#">Luật Hình sự thực chiến <span class="count-badge">14</span></a></li>
-                            <li><a href="#">Tư vấn biểu mẫu Hợp đồng <span class="count-badge">31</span></a></li>
-                        </ul>
-                    </div>*@
-
-                    <!-- Widget 2: Khối Tin tức gần đây (Thừa hưởng Tone Vàng Gold cao cấp) -->
+                    <!-- Widget 2: Khối Tin tức gần đây -->
                     <div class="sidebar-widget bg-premium-yellow p-4 rounded-4 shadow-sm">
                         <h3 class="widget-title text-uppercase text-dark border-dark-sub">Tin tức gần đây</h3>
                         <div class="widget-recent-posts d-flex flex-column gap-3">

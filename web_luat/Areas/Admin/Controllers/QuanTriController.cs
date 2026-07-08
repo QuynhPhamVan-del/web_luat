@@ -153,8 +153,20 @@ namespace web_luat.Areas.Admin.Controllers
         }
         public ActionResult Menu2()
         {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("Login", "QuanTri"); // Đảm bảo an toàn nếu Session hết hạn
+            }
+
             var idUser = Convert.ToInt32(Session["UserId"].ToString());
-            var lst = db.LoadMenus.Where(g => g.IdUser == idUser).ToList();
+            var idNQ = db.tbl_User_NhomQuyen.Where(g => g.IdUser == idUser).Select(g => g.IdNhomQuyen).ToList();
+            var idmenu = db.tbl_Menu_User.Where(g => idNQ.Contains(g.IdNhomQuyen)).Select(g => g.IdMenu).ToList();
+            // 1. Lấy toàn bộ danh sách menu liên quan đến User
+            var rawLst = db.tbl_MenuAdmin.Where(g => idmenu.Contains(g.Id)).ToList();
+
+            // 2. Lọc bỏ trùng lặp bằng cách GroupBy theo Link (hoặc Id chức năng nếu có) và chỉ lấy bản ghi đầu tiên
+            var lst = rawLst.Distinct().ToList();
+
             ViewData["lst"] = lst;
             return View();
         }

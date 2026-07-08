@@ -253,5 +253,10 @@ namespace web_luat.Controllers
             return View(db.tbl_Post.Find(Id));
         }
 
+        public ActionResult XemTruoc()
+        {
+            return View();
+        }
+
     }
 }

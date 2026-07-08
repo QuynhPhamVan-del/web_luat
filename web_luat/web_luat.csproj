@@ -2049,6 +2049,7 @@
     <Content Include="Areas\Admin\Views\CamNhan\Create.cshtml" />
     <Content Include="Areas\Admin\Views\CamNhan\Edit.cshtml" />
     <Content Include="Areas\Admin\Views\CamNhan\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TinTuc\Index2.cshtml" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\Customize.js" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
@@ -2117,6 +2118,7 @@
     <Content Include="Views\Home\LienHe.cshtml" />
     <Content Include="Views\Home\TinTuc.cshtml" />
     <Content Include="Views\Home\ChiTietTin.cshtml" />
+    <Content Include="Views\Home\XemTruoc.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

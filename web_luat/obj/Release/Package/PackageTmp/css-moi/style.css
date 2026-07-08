@@ -7,7 +7,7 @@
     --logo-gray-light: #F8F9FA; /* Đổi sang xám siêu nhẹ để giao diện sạch sẽ */
     --logo-gray-main: #E2E8F0; /* Xám tinh tế làm đường viền phân cách */
     --text-dark: #1E293B; /* Xanh đen Slate đậm cho text chuẩn UI hiện đại */
-    --text-muted: #64748B; /* Màu chữ phụ */
+    --text-muted:#080808; /* Màu chữ phụ */
 }
 
 body {
@@ -27,14 +27,14 @@ body {
 }
 
 .navbar-brand img {
-    height: 45px;
-    width: auto;
+    height: auto;
+    width: 120px;
 }
 
 .nav-link {
     color: var(--text-dark) !important;
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: 700;
+    font-size: 18px;
     text-transform: uppercase;
     padding: 10px 15px !important;
 }
@@ -112,11 +112,10 @@ body {
 }
 
 .about-sub {
-    color: var(--logo-yellow-dark);
+    color: var(--logo-yellow);
     font-weight: 700;
     text-transform: uppercase;
-    font-size: 0.85rem;
-    letter-spacing: 2px;
+    font-size: 1.8rem;
     margin-bottom: 10px;
 }
 
@@ -156,9 +155,9 @@ body {
 
 .about-img {
     width: 100%;
-    max-height:350px;
     object-fit: cover;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height:350px;
 }
 
 /* Hiệu ứng phóng to nhẹ khi di chuột vào ảnh */
@@ -220,7 +219,7 @@ body {
 .section-main-title {
     font-size: 2.2rem;
     font-weight: 800;
-    color: var(--text-dark);
+    color: var(--logo-yellow);
     text-transform: uppercase;
     position: relative;
     padding-bottom: 15px;
@@ -269,7 +268,7 @@ body {
 }
 
 .service-card-title {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     font-weight: 700;
     color: var(--text-dark);
     text-transform: uppercase;
@@ -281,7 +280,7 @@ body {
 
 .service-card-text {
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 20px;
     line-height: 1.6;
     margin-bottom: 25px;
     flex-grow: 1;
@@ -385,7 +384,7 @@ body {
 .team-section-title {
     font-size: 2.2rem;
     font-weight: 800;
-    color: var(--text-dark);
+    color: var(--logo-yellow);
     margin-bottom: 10px;
     text-transform: uppercase;
 }
@@ -442,6 +441,7 @@ body {
     height: auto;
     object-fit: cover;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height:340px;
 }
 
 .team-card:hover .team-img-modern {
@@ -454,7 +454,7 @@ body {
 }
 
 .team-member-name {
-    font-size: 1.25rem;
+    font-size: 1.55rem;
     font-weight: 800;
     color: var(--text-dark);
     margin-bottom: 5px;
@@ -464,7 +464,7 @@ body {
 .team-member-title {
     color: var(--logo-yellow-dark);
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: 1rem;
     letter-spacing: 1px;
     margin-bottom: 15px;
     text-transform: uppercase;
@@ -472,7 +472,7 @@ body {
 
 .team-member-desc {
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 1.15rem;
     line-height: 1.7;
     margin-bottom: 0;
     text-align: justify;
@@ -565,7 +565,7 @@ body {
 }
 
 .history-title-custom {
-    font-size: 2rem;
+    font-size: 2.5rem;
     font-weight: 800;
     color: var(--logo-yellow);
     text-transform: uppercase;
@@ -574,8 +574,8 @@ body {
 }
 
 .history-text-custom {
-    color: #cbd5e1;
-    font-size: 1.1rem;
+    color: #fff;
+    font-size: 1.5rem;
     line-height: 1.8;
     text-align: justify;
 }
@@ -1025,10 +1025,12 @@ textarea.form-control-custom {
 
 .bg-news-left {
     background-color: #E2E8F0;
+    padding: 48px 120px;
 }
 
 .bg-news-right {
     background-color: var(--logo-yellow);
+    padding: 48px 120px;
 }
 
 .news-block-title {
@@ -1102,7 +1104,7 @@ textarea.form-control-custom {
 }
 
 .text-muted-dark {
-    color: #94a3b8 !important;
+    color: #080808 !important;
 }
 
 .border-bottom-dashed {
@@ -1147,6 +1149,7 @@ textarea.form-control-custom {
     text-decoration: none;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: var(--logo-yellow-dark);
 }
 
     .widget-icon:hover {
@@ -1256,7 +1259,6 @@ textarea.form-control-custom {
 .footer-brand-name {
     font-size: 1.2rem;
     font-weight: 800;
-    color: var(--primary-yellow);
     letter-spacing: 0.5px;
     margin-bottom: 6px;
 }
@@ -1415,5 +1417,204 @@ textarea.form-control-custom {
         opacity: 0;
         transform: translateY(10px);
         transition: all 0.3s ease;
+    }
+}
+/* ==========================================================================
+   7. KHỐI TẠI SAO LỰA CHỌN CHÚNG TÔI (BẢN CẬP NHẬT THEO CATALOGUE)
+   ========================================================================== */
+.commitment-section-v2 {
+    background-color: #ffffff;
+    width: 100%;
+    position: relative;
+}
+
+/* Xử lý Banner phía trên */
+.commitment-banner-header {
+    display: flex;
+    width: 100%;
+    height: 220px; /* Chiều cao cố định cho phần banner header */
+    overflow: hidden;
+}
+
+.commitment-banner-img {
+    width: 50%;
+    height: 100%;
+    position: relative;
+}
+
+    .commitment-banner-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+/* Hiệu ứng cắt chéo lấn sang phần ảnh của khối màu vàng */
+.commitment-banner-title {
+    width: 55%;
+    background-color: var(--logo-yellow);
+    display: flex;
+    align-items: center;
+    padding-left: 60px;
+    margin-left: -80px; /* Kéo khối vàng đè lên ảnh */
+    position: relative;
+    z-index: 2;
+    /* Tạo vát góc chéo từ trái qua phải */
+    clip-path: polygon(80px 0, 100% 0, 100% 100%, 0 100%);
+    justify-content: end;
+    padding: 0 10%;
+}
+
+    .commitment-banner-title h2 {
+        color: #ffffff;
+        font-size: 2.2rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin: 0;
+        letter-spacing: 1px;
+    }
+
+/* Xử lý 4 khối nội dung phía dưới */
+.commitment-box-item {
+    padding: 10px;
+}
+
+.commitment-icon-circle {
+    width: 65px;
+    height: 65px;
+    background-color: var(--logo-yellow);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(229, 184, 0, 0.2);
+}
+
+.commitment-item-title {
+    color: var(--logo-yellow);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.commitment-item-desc {
+    color: var(--text-dark);
+    font-size: 1.15rem;
+    line-height: 1.7;
+    text-align: justify;
+    margin-top: 15px;
+}
+
+/* Tối ưu hiển thị Responsive cho thiết bị di động */
+@media (max-width: 767.98px) {
+    .commitment-banner-header {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .commitment-banner-img,
+    .commitment-banner-title {
+        width: 100%;
+    }
+
+    .commitment-banner-title {
+        margin-left: 0;
+        padding: 30px 20px;
+        clip-path: none; /* Bỏ vát chéo trên mobile để text không bị lỗi */
+        text-align: center;
+        justify-content: center;
+    }
+
+        .commitment-banner-title h2 {
+            font-size: 1.8rem;
+        }
+
+    .commitment-icon-circle {
+        width: 55px;
+        height: 55px;
+        font-size: 1.3rem;
+    }
+
+    .commitment-item-title {
+        font-size: 1.1rem;
+    }
+}
+@media (max-width: 767.98px) {
+    /* 1. Xử lý phần nền vàng bên phải và nền xám bên trái không bị ép cứng chiều rộng */
+    .bg-news-left, .bg-news-right {
+        padding: 32px 16px !important; /* Thu nhỏ padding ngoài để dành chỗ cho card trắng */
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* 2. Ép khung card trắng tự động khít 100% chiều rộng màn hình mobile, không cố định width */
+    .bg-white-card {
+        padding: 16px !important; /* Giảm padding trong card để tăng diện tích chứa chữ */
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        overflow: hidden; /* Đảm bảo không có gì lọt được ra ngoài */
+    }
+
+    /* 3. Sửa cấu trúc flexbox của hàng tin tức */
+    .news-item-horizontal {
+        display: flex !important;
+        align-items: flex-start !important; /* Căn đỉnh ảnh và chữ */
+        width: 100% !important;
+        gap: 12px !important; /* Tạo khoảng cách an toàn giữa ảnh và chữ */
+        margin-bottom: 16px !important;
+    }
+
+    /* 4. Fix cứng kích thước khối ảnh - Không cho flexbox bóp méo hoặc đẩy ảnh */
+    .news-thumb-box {
+        flex: 0 0 90px !important; /* Giữ cố định ảnh rộng 90px */
+        width: 90px !important;
+        height: 70px !important;
+    }
+
+        .news-thumb-box img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+    /* 5. Ép vùng chứa chữ nhận diện đúng 100% không gian còn lại */
+    .news-info-box {
+        flex: 1 !important; /* Chiếm trọn phần diện tích còn lại bên phải */
+        min-width: 0 !important; /* Thuộc tính quan trọng bắt buộc phải có để text-overflow hoạt động */
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* 6. Tiêu đề tin tức */
+    .news-item-title {
+        font-size: 0.95rem !important;
+        line-height: 1.4 !important;
+        margin-top: 0 !important;
+        margin-bottom: 4px !important;
+        font-weight: 600;
+    }
+
+        .news-item-title a {
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* Chỉ cho phép hiển thị tối đa 2 dòng chữ, thừa tự cắt */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word; /* Tự bẻ từ dài nếu không đủ chỗ */
+        }
+
+    /* 7. Xử lý dòng ngày tháng / danh mục (Thủ phạm chính gây tràn hàng) */
+    .news-meta-data {
+        font-size: 0.75rem !important;
+        line-height: 1.3 !important;
+        display: block !important;
+        white-space: nowrap; /* Giữ chữ trên một hàng */
+        overflow: hidden; /* Ẩn phần thừa */
+        text-overflow: ellipsis; /* Biến phần chữ bị tràn thành dấu ... */
+        width: 100% !important;
     }
 }

@@ -29,6 +29,11 @@ namespace web_luat
   defaults: new { controller = "Home", action = "GioiThieu" }
   );
             routes.MapRoute(
+     name: "XemTruocTin",
+     url: "xem-truoc.html",
+     defaults: new { controller = "Home", action = "XemTruoc" }
+ );
+            routes.MapRoute(
 name: "NhanSu",
 url: "nhan-su.html",
 defaults: new { controller = "Home", action = "NhanSu" }
