@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Schema Namespace="DB_LuatModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+<Schema Namespace="DB_Luat2026Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
   <EntityType Name="GuiLienHe">
     <Key>
       <PropertyRef Name="Id" />
@@ -518,5 +518,20 @@
     <EntitySet Name="LoadMenus" EntityType="Self.LoadMenu" />
     <EntitySet Name="LogUsers" EntityType="Self.LogUser" />
     <EntitySet Name="TinMoiNhat_CheckTrung" EntityType="Self.TinMoiNhat_CheckTrung" />
+    <EntitySet Name="tbl_Footer" EntityType="DB_Luat2026Model.tbl_Footer" />
   </EntityContainer>
+  <EntityType Name="tbl_Footer">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Logo" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="TenCongTy" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="SoLogan" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="DiaChi" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="DienThoai" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="LinkMap" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="LinkFace" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="LinkZalo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+  </EntityType>
 </Schema>
