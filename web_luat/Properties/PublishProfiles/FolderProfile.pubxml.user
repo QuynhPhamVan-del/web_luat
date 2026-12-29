@@ -2,8 +2,8 @@
 <!-- https://go.microsoft.com/fwlink/?LinkID=208121. -->
 <Project>
   <PropertyGroup>
-    <_PublishTargetUrl>D:\du-an-ngoai\web_luat\web_luat\bin\app.publish\</_PublishTargetUrl>
-    <History>True|2026-07-25T02:39:33.5381235Z||;True|2026-07-25T09:38:58.1140386+07:00||;True|2026-07-25T09:38:50.6719891+07:00||;True|2026-07-25T09:34:54.6555612+07:00||;True|2026-07-25T09:34:45.3635309+07:00||;True|2026-07-08T11:43:06.3144898+07:00||;True|2026-07-08T08:12:07.0560262+07:00||;True|2026-07-07T16:33:54.7019088+07:00||;True|2026-07-02T12:53:09.3196003+07:00||;True|2026-07-02T12:52:49.7905275+07:00||;True|2026-06-06T17:14:01.3338987+07:00||;</History>
+    <_PublishTargetUrl>F:\du an\web_luat\web_luat\web_luat\bin\app.publish\</_PublishTargetUrl>
+    <History>True|2026-12-29T11:06:39.0563525Z||;True|2026-07-25T09:39:33.5381235+07:00||;True|2026-07-25T09:38:58.1140386+07:00||;True|2026-07-25T09:38:50.6719891+07:00||;True|2026-07-25T09:34:54.6555612+07:00||;True|2026-07-25T09:34:45.3635309+07:00||;True|2026-07-08T11:43:06.3144898+07:00||;True|2026-07-08T08:12:07.0560262+07:00||;True|2026-07-07T16:33:54.7019088+07:00||;True|2026-07-02T12:53:09.3196003+07:00||;True|2026-07-02T12:52:49.7905275+07:00||;True|2026-06-06T17:14:01.3338987+07:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
@@ -4774,6 +4774,12 @@
     <File Include="Areas/Admin/Views/Footer/Index.cshtml">
       <publishTime>06/15/2026 08:22:56</publishTime>
     </File>
+    <File Include="Areas/Admin/Views/Footers/Edit.cshtml">
+      <publishTime>12/29/2026 17:56:15</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Footers/Index.cshtml">
+      <publishTime>12/29/2026 17:56:05</publishTime>
+    </File>
     <File Include="Areas/Admin/Views/GioiThieu/Create.cshtml">
       <publishTime>06/15/2026 08:22:56</publishTime>
     </File>
@@ -5243,10 +5249,10 @@
       <publishTime>06/15/2026 08:22:55</publishTime>
     </File>
     <File Include="bin/web_luat.dll">
-      <publishTime>10/23/2026 10:39:42</publishTime>
+      <publishTime>12/29/2026 18:06:35</publishTime>
     </File>
     <File Include="bin/web_luat.pdb">
-      <publishTime>10/23/2026 10:39:42</publishTime>
+      <publishTime>12/29/2026 18:06:35</publishTime>
     </File>
     <File Include="Content/bootstrap-grid.css">
       <publishTime>06/15/2026 08:22:56</publishTime>
@@ -5390,7 +5396,7 @@
       <publishTime>06/15/2026 08:22:56</publishTime>
     </File>
     <File Include="Models/dbcontext.edmx.diagram">
-      <publishTime>07/25/2026 09:37:12</publishTime>
+      <publishTime>12/29/2026 17:54:09</publishTime>
     </File>
     <File Include="Models/Model1.edmx.diagram">
       <publishTime>07/25/2026 09:10:03</publishTime>
@@ -5587,6 +5593,9 @@
     <File Include="Views/Home/ChiTietTin.cshtml">
       <publishTime>07/25/2026 08:58:55</publishTime>
     </File>
+    <File Include="Views/Home/Footer.cshtml">
+      <publishTime>12/29/2026 18:01:35</publishTime>
+    </File>
     <File Include="Views/Home/GioiThieu.cshtml">
       <publishTime>10/23/2026 10:39:29</publishTime>
     </File>
@@ -5595,6 +5604,9 @@
     </File>
     <File Include="Views/Home/LienHe.cshtml">
       <publishTime>06/22/2026 09:31:52</publishTime>
+    </File>
+    <File Include="Views/Home/Logo.cshtml">
+      <publishTime>12/29/2026 18:02:51</publishTime>
     </File>
     <File Include="Views/Home/Menu.cshtml">
       <publishTime>06/15/2026 08:22:56</publishTime>
@@ -5612,7 +5624,7 @@
       <publishTime>06/15/2026 08:22:56</publishTime>
     </File>
     <File Include="Views/Shared/_Layout.cshtml">
-      <publishTime>07/07/2026 16:29:49</publishTime>
+      <publishTime>12/29/2026 18:03:30</publishTime>
     </File>
     <File Include="Views/Web.config">
       <publishTime>06/15/2026 08:22:56</publishTime>
@@ -5621,7 +5633,7 @@
       <publishTime>06/15/2026 08:22:56</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>07/25/2026 09:38:48</publishTime>
+      <publishTime>12/29/2026 18:06:36</publishTime>
     </File>
   </ItemGroup>
 </Project>

@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-  <EntityContainerMapping StorageEntityContainer="DB_LuatModelStoreContainer" CdmEntityContainer="dbcontext">
+  <EntityContainerMapping StorageEntityContainer="DB_Luat2026ModelStoreContainer" CdmEntityContainer="dbcontext">
     <EntitySetMapping Name="GuiLienHes">
-      <EntityTypeMapping TypeName="DB_LuatModel.GuiLienHe">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.GuiLienHe">
         <MappingFragment StoreEntitySet="GuiLienHe">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
@@ -15,7 +15,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="QuyTrinhDuyets">
-      <EntityTypeMapping TypeName="DB_LuatModel.QuyTrinhDuyet">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.QuyTrinhDuyet">
         <MappingFragment StoreEntitySet="QuyTrinhDuyet">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="STT" ColumnName="STT" />
@@ -25,7 +25,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_Banner">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_Banner">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Banner">
         <MappingFragment StoreEntitySet="tbl_Banner">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="Image" ColumnName="Image" />
@@ -37,7 +37,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_BoCuc">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_BoCuc">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_BoCuc">
         <MappingFragment StoreEntitySet="tbl_BoCuc">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TieuDeBoCuc" ColumnName="TieuDeBoCuc" />
@@ -49,7 +49,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_CamNhan">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_CamNhan">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_CamNhan">
         <MappingFragment StoreEntitySet="tbl_CamNhan">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
@@ -58,7 +58,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_ChuyenMuc">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_ChuyenMuc">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_ChuyenMuc">
         <MappingFragment StoreEntitySet="tbl_ChuyenMuc">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TenChuyenMuc" ColumnName="TenChuyenMuc" />
@@ -67,7 +67,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_DoiTac">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_DoiTac">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_DoiTac">
         <MappingFragment StoreEntitySet="tbl_DoiTac">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TenDoiTac" ColumnName="TenDoiTac" />
@@ -78,7 +78,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_DonVi">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_DonVi">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_DonVi">
         <MappingFragment StoreEntitySet="tbl_DonVi">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TenDonVi" ColumnName="TenDonVi" />
@@ -90,7 +90,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_DonViChuyenMuc">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_DonViChuyenMuc">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_DonViChuyenMuc">
         <MappingFragment StoreEntitySet="tbl_DonViChuyenMuc">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="IdDonVi" ColumnName="IdDonVi" />
@@ -100,7 +100,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_GioiThieu">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_GioiThieu">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_GioiThieu">
         <MappingFragment StoreEntitySet="tbl_GioiThieu">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TieuDeChinh" ColumnName="TieuDeChinh" />
@@ -120,7 +120,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_LienKetKhoa">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_LienKetKhoa">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_LienKetKhoa">
         <MappingFragment StoreEntitySet="tbl_LienKetKhoa">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="GioiThieu" ColumnName="GioiThieu" />
@@ -132,7 +132,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_Log">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_Log">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Log">
         <MappingFragment StoreEntitySet="tbl_Log">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="MoTa" ColumnName="MoTa" />
@@ -144,7 +144,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_LuanAn">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_LuanAn">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_LuanAn">
         <MappingFragment StoreEntitySet="tbl_LuanAn">
           <ScalarProperty Name="ID" ColumnName="ID" />
           <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
@@ -159,7 +159,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_Menu">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_Menu">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Menu">
         <MappingFragment StoreEntitySet="tbl_Menu">
           <ScalarProperty Name="ID" ColumnName="ID" />
           <ScalarProperty Name="Menu" ColumnName="Menu" />
@@ -168,7 +168,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_Menu_User">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_Menu_User">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Menu_User">
         <MappingFragment StoreEntitySet="tbl_Menu_User">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="IdMenu" ColumnName="IdMenu" />
@@ -177,7 +177,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_MenuAdmin">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_MenuAdmin">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_MenuAdmin">
         <MappingFragment StoreEntitySet="tbl_MenuAdmin">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TenMenu" ColumnName="TenMenu" />
@@ -188,7 +188,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_MenuPage">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_MenuPage">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_MenuPage">
         <MappingFragment StoreEntitySet="tbl_MenuPage">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TenDonVi" ColumnName="TenDonVi" />
@@ -205,7 +205,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_NhanSu">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_NhanSu">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_NhanSu">
         <MappingFragment StoreEntitySet="tbl_NhanSu">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TenNhanSu" ColumnName="TenNhanSu" />
@@ -217,7 +217,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_NhomQuyen">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_NhomQuyen">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_NhomQuyen">
         <MappingFragment StoreEntitySet="tbl_NhomQuyen">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TenNhomQuyen" ColumnName="TenNhomQuyen" />
@@ -227,7 +227,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_Post">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_Post">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Post">
         <MappingFragment StoreEntitySet="tbl_Post">
           <ScalarProperty Name="ID" ColumnName="ID" />
           <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
@@ -256,7 +256,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_Post_Category">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_Post_Category">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Post_Category">
         <MappingFragment StoreEntitySet="tbl_Post_Category">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="IdPost" ColumnName="IdPost" />
@@ -267,7 +267,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_Post_DonVi">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_Post_DonVi">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Post_DonVi">
         <MappingFragment StoreEntitySet="tbl_Post_DonVi">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="IdPost" ColumnName="IdPost" />
@@ -276,7 +276,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_Post_DuyetLog">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_Post_DuyetLog">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Post_DuyetLog">
         <MappingFragment StoreEntitySet="tbl_Post_DuyetLog">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="PostId" ColumnName="PostId" />
@@ -289,7 +289,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_Post_Tag">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_Post_Tag">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Post_Tag">
         <MappingFragment StoreEntitySet="tbl_Post_Tag">
           <ScalarProperty Name="PostId" ColumnName="PostId" />
           <ScalarProperty Name="TagId" ColumnName="TagId" />
@@ -298,7 +298,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_SoLuotTruyCap">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_SoLuotTruyCap">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_SoLuotTruyCap">
         <MappingFragment StoreEntitySet="tbl_SoLuotTruyCap">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="SoLuotTruyCap" ColumnName="SoLuotTruyCap" />
@@ -306,7 +306,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_SuKien">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_SuKien">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_SuKien">
         <MappingFragment StoreEntitySet="tbl_SuKien">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
@@ -323,7 +323,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_Tag">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_Tag">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Tag">
         <MappingFragment StoreEntitySet="tbl_Tag">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TenTag" ColumnName="TenTag" />
@@ -332,7 +332,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_TaiSao">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_TaiSao">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_TaiSao">
         <MappingFragment StoreEntitySet="tbl_TaiSao">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
@@ -342,7 +342,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_ThongBao">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_ThongBao">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_ThongBao">
         <MappingFragment StoreEntitySet="tbl_ThongBao">
           <ScalarProperty Name="ID" ColumnName="ID" />
           <ScalarProperty Name="Title" ColumnName="Title" />
@@ -364,7 +364,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_ThongSo">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_ThongSo">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_ThongSo">
         <MappingFragment StoreEntitySet="tbl_ThongSo">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
@@ -375,7 +375,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_ThuVienAnh">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_ThuVienAnh">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_ThuVienAnh">
         <MappingFragment StoreEntitySet="tbl_ThuVienAnh">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
@@ -388,7 +388,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_ThuVienAnh_Album">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_ThuVienAnh_Album">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_ThuVienAnh_Album">
         <MappingFragment StoreEntitySet="tbl_ThuVienAnh_Album">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="FileImage" ColumnName="FileImage" />
@@ -400,7 +400,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_ThuVienAnh_DanhMuc">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_ThuVienAnh_DanhMuc">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_ThuVienAnh_DanhMuc">
         <MappingFragment StoreEntitySet="tbl_ThuVienAnh_DanhMuc">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TenDanhMuc" ColumnName="TenDanhMuc" />
@@ -412,7 +412,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_ThuVienVideo">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_ThuVienVideo">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_ThuVienVideo">
         <MappingFragment StoreEntitySet="tbl_ThuVienVideo">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="IsDelete" ColumnName="IsDelete" />
@@ -425,7 +425,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_User">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_User">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_User">
         <MappingFragment StoreEntitySet="tbl_User">
           <ScalarProperty Name="ID" ColumnName="ID" />
           <ScalarProperty Name="UserName" ColumnName="UserName" />
@@ -439,7 +439,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_User_NhomQuyen">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_User_NhomQuyen">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_User_NhomQuyen">
         <MappingFragment StoreEntitySet="tbl_User_NhomQuyen">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="IdUser" ColumnName="IdUser" />
@@ -448,7 +448,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="tbl_VanBan">
-      <EntityTypeMapping TypeName="DB_LuatModel.tbl_VanBan">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_VanBan">
         <MappingFragment StoreEntitySet="tbl_VanBan">
           <ScalarProperty Name="ID" ColumnName="ID" />
           <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
@@ -463,7 +463,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="LoadMenus">
-      <EntityTypeMapping TypeName="DB_LuatModel.LoadMenu">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.LoadMenu">
         <MappingFragment StoreEntitySet="LoadMenu">
           <ScalarProperty Name="Id" ColumnName="Id" />
           <ScalarProperty Name="TenMenu" ColumnName="TenMenu" />
@@ -475,7 +475,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="LogUsers">
-      <EntityTypeMapping TypeName="DB_LuatModel.LogUser">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.LogUser">
         <MappingFragment StoreEntitySet="LogUser">
           <ScalarProperty Name="FullName" ColumnName="FullName" />
           <ScalarProperty Name="Id" ColumnName="Id" />
@@ -488,7 +488,7 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="TinMoiNhat_CheckTrung">
-      <EntityTypeMapping TypeName="DB_LuatModel.TinMoiNhat_CheckTrung">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.TinMoiNhat_CheckTrung">
         <MappingFragment StoreEntitySet="TinMoiNhat_CheckTrung">
           <ScalarProperty Name="ID" ColumnName="ID" />
           <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
@@ -513,6 +513,21 @@
           <ScalarProperty Name="IdPostCu" ColumnName="IdPostCu" />
           <ScalarProperty Name="CatID" ColumnName="CatID" />
           <ScalarProperty Name="PageID" ColumnName="PageID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Footer">
+      <EntityTypeMapping TypeName="DB_Luat2026Model.tbl_Footer">
+        <MappingFragment StoreEntitySet="tbl_Footer">
+          <ScalarProperty Name="LinkZalo" ColumnName="LinkZalo" />
+          <ScalarProperty Name="LinkFace" ColumnName="LinkFace" />
+          <ScalarProperty Name="LinkMap" ColumnName="LinkMap" />
+          <ScalarProperty Name="DienThoai" ColumnName="DienThoai" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="SoLogan" ColumnName="SoLogan" />
+          <ScalarProperty Name="TenCongTy" ColumnName="TenCongTy" />
+          <ScalarProperty Name="Logo" ColumnName="Logo" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
