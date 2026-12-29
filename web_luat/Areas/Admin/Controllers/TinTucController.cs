@@ -227,7 +227,7 @@ namespace web_luat.Areas.Admin.Controllers
                 }
 
                 banner.IdUser = Convert.ToInt32(Session["Id"].ToString());
-                var dem = db.QuyTrinhDuyets.Count();
+                var dem = db.QuyTrinhDuyets.GroupBy(g=>g.STT).Count();
 
                 // Kiểm tra xem người dùng có chọn ngày từ giao diện không, nếu không mới lấy thời gian hiện tại
                 if (banner.NgayPhatHanh == null)
@@ -243,7 +243,8 @@ namespace web_luat.Areas.Admin.Controllers
                 {
                     banner.IsActive = true;
                 }
-
+                banner.BuocDuyet = 1;
+                banner.TrangThai = 1;
                 db.tbl_Post.Add(banner);
                 db.SaveChanges();
 
@@ -361,6 +362,8 @@ namespace web_luat.Areas.Admin.Controllers
                 }
                 banner.IsActive = true;
                 banner.IsDelete = false;
+                banner.TrangThai = 1;
+                banner.BuocDuyet = 1;
                 db.tbl_Post.AddOrUpdate(banner);
                 db.SaveChanges();
 

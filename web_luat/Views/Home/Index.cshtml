@@ -6,7 +6,7 @@
     var dichvu = ViewData["dichvu"] as List<web_luat.Models.tbl_LienKetKhoa>;
     var nhansu = ViewData["nhansu"] as List<web_luat.Models.tbl_NhanSu>;
     var thongso = ViewData["thongso"] as List<web_luat.Models.tbl_ThongSo>;
-    var taisao = ViewData["taisao"] as List<web_luat.Models.tbl_TaiSao>;
+    var lido = ViewData["lido"] as List<web_luat.Models.tbl_TaiSao>;
     var doitac = ViewData["doitac"] as List<web_luat.Models.tbl_DoiTac>;
     var camnhan = ViewData["camnhan"] as List<web_luat.Models.tbl_CamNhan>;
     var lstMoiNhat = ViewData["lstMoiNhat"] as List<web_luat.Models.tbl_Post>;
@@ -151,7 +151,7 @@
     <!-- 2. Khung Lưới Nội Dung 4 Khối Phía Dưới -->
     <div class="container my-5">
         <div class="row g-5">
-            @foreach (var item in taisao)
+            @foreach (var item in lido)
             {
                 <div class="col-md-6">
                     <div class="commitment-box-item">

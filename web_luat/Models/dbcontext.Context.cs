@@ -65,5 +65,6 @@ namespace web_luat.Models
         public DbSet<LoadMenu> LoadMenus { get; set; }
         public DbSet<LogUser> LogUsers { get; set; }
         public DbSet<TinMoiNhat_CheckTrung> TinMoiNhat_CheckTrung { get; set; }
+        public DbSet<tbl_Footer> tbl_Footer { get; set; }
     }
 }

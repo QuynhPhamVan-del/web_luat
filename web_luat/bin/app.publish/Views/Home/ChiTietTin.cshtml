@@ -12,13 +12,78 @@
     // Đẩy dữ liệu ra ngoài Layout
     ViewBag.MetaTitle = Model.TieuDe;
     ViewBag.MetaDescription = Model.MoTaNgan;
-    ViewBag.MetaUrl = Request.Url.AbsoluteUri;
+    ViewBag.MetaUrl = "https://luatmv.vn/chi-tiet-tin/"+web_luat.Models.convertChuoi.convertToUnSign2_2(Model.TieuDe)+"_"+Model.ID+".html";
 
     // Nếu link ảnh trong DB dạng tương đối (/images/abc.jpg), cộng chuỗi để ra link đầy đủ
     var baseDomain = Request.Url.GetLeftPart(UriPartial.Authority);
-    ViewBag.MetaImage = Model.Image.StartsWith("http") ? Model.Image : (baseDomain + Model.Image);
+    ViewBag.MetaImage =Model.Image==null? "https://luatmv.vn/css-moi/logo_luat.png": "https://luatmv.vn/" +Model.Image;
 
     <link href="~/css-moi/style2.css" rel="stylesheet" />
+    <style>
+        .article-rich-content {
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.article-rich-content img {
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.article-rich-content table {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 20px 0 !important;
+    display: table;
+}
+
+.article-rich-content table,
+.article-rich-content th,
+.article-rich-content td {
+    border: 1px solid #dee2e6 !important;
+    padding: 10px 14px !important;
+    text-align: left;
+}
+
+.article-rich-content th {
+    background-color: #f8f9fa !important;
+    font-weight: 700 !important;
+    color: #212529 !important;
+}
+
+.article-rich-content tr:nth-child(even) {
+    background-color: #fdfdfd !important;
+}
+
+.article-rich-content iframe,
+.article-rich-content embed,
+.article-rich-content video {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-bottom: 15px;
+}
+
+.article-rich-content pre,
+.article-rich-content code {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+@@media (max-width: 768px) {
+    .article-rich-content table {
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+}
+    </style>
 }
 
 <div class="archive-header-banner text-center text-white">
@@ -43,8 +108,8 @@
 
                     <!-- Thanh thông tin Meta bài viết -->
                     <div class="article-meta-bar d-flex flex-wrap gap-3 align-items-center my-4 pb-3 border-bottom">
-                        <div class="meta-item"><i class="far fa-calendar-alt text-warning"></i> June 19, 2025</div>
-                        <div class="meta-item"><i class="far fa-folder text-warning"></i> Hôn nhân gia đình, Dịch vụ</div>
+                        <div class="meta-item"><i class="far fa-calendar-alt text-warning"></i> @Model.NgayPhatHanh.Value.ToString("dd-MM-yyyy")</div>
+                        @*<div class="meta-item"><i class="far fa-folder text-warning"></i> Hôn nhân gia đình, Dịch vụ</div>*@
                         <div class="meta-item"><i class="far fa-user text-warning"></i> @Model.TacGia</div>
                     </div>
 
@@ -63,7 +128,7 @@
                         <span class="share-title fw-bold text-secondary"><i class="fas fa-share-alt"></i> Chia sẻ bài viết:</span>
 
                         <!-- Facebook Share Button -->
-                        <a href="https://www.facebook.com/sharer/sharer.php?u=@Server.UrlEncode(Request.Url.AbsoluteUri)"
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=@ViewBag.MetaUrl"
                            target="_blank"
                            class="btn btn-sm text-white d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2"
                            style="background-color: #1877F2; border: none;">
@@ -71,7 +136,7 @@
                         </a>
 
                         <!-- Zalo Share Button -->
-                        <a href="https://sp.zalo.me/share_ext/pro.php?url=@Server.UrlEncode(Request.Url.AbsoluteUri)"
+                        <a href="https://sp.zalo.me/share_ext/pro.php?url=@ViewBag.MetaUrl"
                            target="_blank"
                            class="btn btn-sm text-white d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2"
                            style="background-color: #0068FF; border: none;">

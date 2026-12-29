@@ -19,6 +19,71 @@
     ViewBag.MetaImage =Model.Image==null? "https://luatmv.vn/css-moi/logo_luat.png": "https://luatmv.vn/" +Model.Image;
 
     <link href="~/css-moi/style2.css" rel="stylesheet" />
+    <style>
+        .article-rich-content {
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.article-rich-content img {
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.article-rich-content table {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 20px 0 !important;
+    display: table;
+}
+
+.article-rich-content table,
+.article-rich-content th,
+.article-rich-content td {
+    border: 1px solid #dee2e6 !important;
+    padding: 10px 14px !important;
+    text-align: left;
+}
+
+.article-rich-content th {
+    background-color: #f8f9fa !important;
+    font-weight: 700 !important;
+    color: #212529 !important;
+}
+
+.article-rich-content tr:nth-child(even) {
+    background-color: #fdfdfd !important;
+}
+
+.article-rich-content iframe,
+.article-rich-content embed,
+.article-rich-content video {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-bottom: 15px;
+}
+
+.article-rich-content pre,
+.article-rich-content code {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+@@media (max-width: 768px) {
+    .article-rich-content table {
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+}
+    </style>
 }
 
 <div class="archive-header-banner text-center text-white">
@@ -63,7 +128,7 @@
                         <span class="share-title fw-bold text-secondary"><i class="fas fa-share-alt"></i> Chia sẻ bài viết:</span>
 
                         <!-- Facebook Share Button -->
-                        <a href="https://www.facebook.com/sharer/sharer.php?u=@Server.UrlEncode(Request.Url.AbsoluteUri)"
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=@ViewBag.MetaUrl"
                            target="_blank"
                            class="btn btn-sm text-white d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2"
                            style="background-color: #1877F2; border: none;">
@@ -71,7 +136,7 @@
                         </a>
 
                         <!-- Zalo Share Button -->
-                        <a href="https://sp.zalo.me/share_ext/pro.php?url=@Server.UrlEncode(Request.Url.AbsoluteUri)"
+                        <a href="https://sp.zalo.me/share_ext/pro.php?url=@ViewBag.MetaUrl"
                            target="_blank"
                            class="btn btn-sm text-white d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2"
                            style="background-color: #0068FF; border: none;">

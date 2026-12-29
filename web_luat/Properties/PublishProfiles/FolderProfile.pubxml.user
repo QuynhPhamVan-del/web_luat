@@ -3,7 +3,7 @@
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>D:\du-an-ngoai\web_luat\web_luat\bin\app.publish\</_PublishTargetUrl>
-    <History>True|2026-07-08T01:12:07.0560262Z||;True|2026-07-07T16:33:54.7019088+07:00||;True|2026-07-02T12:53:09.3196003+07:00||;True|2026-07-02T12:52:49.7905275+07:00||;True|2026-06-06T17:14:01.3338987+07:00||;</History>
+    <History>True|2026-07-25T02:39:33.5381235Z||;True|2026-07-25T09:38:58.1140386+07:00||;True|2026-07-25T09:38:50.6719891+07:00||;True|2026-07-25T09:34:54.6555612+07:00||;True|2026-07-25T09:34:45.3635309+07:00||;True|2026-07-08T11:43:06.3144898+07:00||;True|2026-07-08T08:12:07.0560262+07:00||;True|2026-07-07T16:33:54.7019088+07:00||;True|2026-07-02T12:53:09.3196003+07:00||;True|2026-07-02T12:52:49.7905275+07:00||;True|2026-06-06T17:14:01.3338987+07:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
@@ -5243,10 +5243,10 @@
       <publishTime>06/15/2026 08:22:55</publishTime>
     </File>
     <File Include="bin/web_luat.dll">
-      <publishTime>07/08/2026 08:12:03</publishTime>
+      <publishTime>10/23/2026 10:39:42</publishTime>
     </File>
     <File Include="bin/web_luat.pdb">
-      <publishTime>07/08/2026 08:12:03</publishTime>
+      <publishTime>10/23/2026 10:39:42</publishTime>
     </File>
     <File Include="Content/bootstrap-grid.css">
       <publishTime>06/15/2026 08:22:56</publishTime>
@@ -5390,7 +5390,10 @@
       <publishTime>06/15/2026 08:22:56</publishTime>
     </File>
     <File Include="Models/dbcontext.edmx.diagram">
-      <publishTime>06/15/2026 08:22:56</publishTime>
+      <publishTime>07/25/2026 09:37:12</publishTime>
+    </File>
+    <File Include="Models/Model1.edmx.diagram">
+      <publishTime>07/25/2026 09:10:03</publishTime>
     </File>
     <File Include="Scripts/base.js">
       <publishTime>06/15/2026 08:22:56</publishTime>
@@ -5582,13 +5585,13 @@
       <publishTime>06/15/2026 08:22:56</publishTime>
     </File>
     <File Include="Views/Home/ChiTietTin.cshtml">
-      <publishTime>07/07/2026 16:33:00</publishTime>
+      <publishTime>07/25/2026 08:58:55</publishTime>
     </File>
     <File Include="Views/Home/GioiThieu.cshtml">
-      <publishTime>06/23/2026 08:45:04</publishTime>
+      <publishTime>10/23/2026 10:39:29</publishTime>
     </File>
     <File Include="Views/Home/Index.cshtml">
-      <publishTime>07/02/2026 12:39:51</publishTime>
+      <publishTime>07/25/2026 09:04:55</publishTime>
     </File>
     <File Include="Views/Home/LienHe.cshtml">
       <publishTime>06/22/2026 09:31:52</publishTime>
@@ -5618,7 +5621,7 @@
       <publishTime>06/15/2026 08:22:56</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>07/07/2026 16:33:52</publishTime>
+      <publishTime>07/25/2026 09:38:48</publishTime>
     </File>
   </ItemGroup>
 </Project>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Schema Namespace="DB_LuatModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+<Schema Namespace="DB_Luat2026Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
   <EntityType Name="GuiLienHe">
     <Key>
       <PropertyRef Name="Id" />
@@ -88,6 +88,20 @@
     <Property Name="IdDonVi" Type="int" />
     <Property Name="IdChuyenMuc" Type="int" />
     <Property Name="STT" Type="int" />
+  </EntityType>
+  <EntityType Name="tbl_Footer">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Logo" Type="nvarchar" MaxLength="500" />
+    <Property Name="TenCongTy" Type="nvarchar" MaxLength="500" />
+    <Property Name="SoLogan" Type="nvarchar" MaxLength="500" />
+    <Property Name="DiaChi" Type="nvarchar" MaxLength="500" />
+    <Property Name="DienThoai" Type="nvarchar" MaxLength="500" />
+    <Property Name="LinkMap" Type="nvarchar(max)" />
+    <Property Name="LinkFace" Type="nvarchar(max)" />
+    <Property Name="LinkZalo" Type="nvarchar(max)" />
   </EntityType>
   <EntityType Name="tbl_GioiThieu">
     <Key>
@@ -425,7 +439,7 @@
     <Property Name="NguoiKy" Type="nvarchar" MaxLength="500" />
   </EntityType>
   <!--Errors Found During Generation:
-warning 6002: The table/view 'DB_Luat.dbo.LoadMenu' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'DB_Luat2026.dbo.LoadMenu' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
   <EntityType Name="LoadMenu">
     <Key>
       <PropertyRef Name="Id" />
@@ -439,7 +453,7 @@ warning 6002: The table/view 'DB_Luat.dbo.LoadMenu' does not have a primary key 
     <Property Name="IdUser" Type="int" Nullable="false" />
   </EntityType>
   <!--Errors Found During Generation:
-warning 6002: The table/view 'DB_Luat.dbo.LogUser' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'DB_Luat2026.dbo.LogUser' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
   <EntityType Name="LogUser">
     <Key>
       <PropertyRef Name="Id" />
@@ -453,7 +467,7 @@ warning 6002: The table/view 'DB_Luat.dbo.LogUser' does not have a primary key d
     <Property Name="NgayThucHien" Type="datetime" />
   </EntityType>
   <!--Errors Found During Generation:
-warning 6002: The table/view 'DB_Luat.dbo.TinMoiNhat_CheckTrung' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'DB_Luat2026.dbo.TinMoiNhat_CheckTrung' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
   <EntityType Name="TinMoiNhat_CheckTrung">
     <Key>
       <PropertyRef Name="ID" />
@@ -483,7 +497,7 @@ warning 6002: The table/view 'DB_Luat.dbo.TinMoiNhat_CheckTrung' does not have a
     <Property Name="CatID" Type="int" />
     <Property Name="PageID" Type="int" />
   </EntityType>
-  <EntityContainer Name="DB_LuatModelStoreContainer">
+  <EntityContainer Name="DB_Luat2026ModelStoreContainer">
     <EntitySet Name="GuiLienHe" EntityType="Self.GuiLienHe" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="QuyTrinhDuyet" EntityType="Self.QuyTrinhDuyet" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="tbl_Banner" EntityType="Self.tbl_Banner" Schema="dbo" store:Type="Tables" />
@@ -493,6 +507,7 @@ warning 6002: The table/view 'DB_Luat.dbo.TinMoiNhat_CheckTrung' does not have a
     <EntitySet Name="tbl_DoiTac" EntityType="Self.tbl_DoiTac" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="tbl_DonVi" EntityType="Self.tbl_DonVi" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="tbl_DonViChuyenMuc" EntityType="Self.tbl_DonViChuyenMuc" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_Footer" EntityType="Self.tbl_Footer" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="tbl_GioiThieu" EntityType="Self.tbl_GioiThieu" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="tbl_LienKetKhoa" EntityType="Self.tbl_LienKetKhoa" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="tbl_Log" EntityType="Self.tbl_Log" Schema="dbo" store:Type="Tables" />

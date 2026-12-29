@@ -23,12 +23,12 @@ namespace web_luat.Controllers
             ViewData["dichvu"]= db.tbl_LienKetKhoa.Where(g => g.IsDelete == false).ToList();
             ViewData["nhansu"] = db.tbl_NhanSu.OrderBy(g => g.Id).ToList();
             ViewData["thongso"] = db.tbl_ThongSo.ToList();
-            ViewData["taisao"] = db.tbl_TaiSao.ToList();
+            ViewData["lido"] = db.tbl_TaiSao.ToList();
             ViewData["doitac"] = db.tbl_DoiTac.Where(g => g.IsDelete == false).ToList();
             ViewData["camnhan"] = db.tbl_CamNhan.ToList();
             var lstId = db.tbl_Post_Category.Where(g => g.IdCategory == 1).Select(g => g.IdPost).ToList();
-            ViewData["lstMoiNhat"] = db.tbl_Post.OrderByDescending(g => g.NgayPhatHanh).Take(3).ToList();
-            ViewData["lst"] = db.tbl_Post.Where(g => lstId.Contains(g.ID)).OrderByDescending(g => g.NgayPhatHanh).Take(3).ToList();
+            ViewData["lstMoiNhat"] = db.tbl_Post.Where(g=> g.IsActive == true && g.IsDelete == false).OrderByDescending(g => g.NgayPhatHanh).Take(3).ToList();
+            ViewData["lst"] = db.tbl_Post.Where(g => lstId.Contains(g.ID) && g.IsActive == true && g.IsDelete == false).OrderByDescending(g => g.NgayPhatHanh).Take(3).ToList();
             return View();
         }
 
@@ -147,7 +147,7 @@ namespace web_luat.Controllers
         public ActionResult TinTuc(int IdChuyenMuc = 0, string Key = "",int IdTag=0)
         {
             // Lấy 3 bài viết mới nhất cho Sidebar
-            ViewData["lstMoiNhat"] = db.tbl_Post.OrderByDescending(g => g.NgayPhatHanh).Take(3).ToList();
+            ViewData["lstMoiNhat"] = db.tbl_Post.Where(g=>g.IsActive==true && g.IsDelete==false).OrderByDescending(g => g.NgayPhatHanh).Take(3).ToList();
 
             // Truyền dữ liệu bộ lọc ban đầu xuống Giao diện (nếu có)
             ViewBag.IdChuyenMucBanDau = IdChuyenMuc;
@@ -163,7 +163,7 @@ namespace web_luat.Controllers
             try
             {
                 // 1. Khởi tạo truy vấn gốc (Lấy bài viết kèm ID chuyên mục đầu tiên để tránh trùng lặp)
-                var baseQuery = db.tbl_Post.Select(p => new
+                var baseQuery = db.tbl_Post.Where(g=> g.IsActive == true && g.IsDelete == false).Select(p => new
                 {
                     Post = p,
                     CategoryId = db.tbl_Post_Category.Where(pc => pc.IdPost == p.ID).Select(pc => pc.IdCategory).FirstOrDefault()
@@ -247,16 +247,28 @@ namespace web_luat.Controllers
 
         public ActionResult ChiTietTin(int Id)
         {
-            ViewData["lstMoiNhat"] = db.tbl_Post.OrderByDescending(g => g.NgayPhatHanh).Take(3).ToList();
+            ViewData["lstMoiNhat"] = db.tbl_Post.Where(g => g.IsActive == true && g.IsDelete == false).OrderByDescending(g => g.NgayPhatHanh).Take(3).ToList();
             ViewData["lstIdTag"] = db.tbl_Post_Tag.Where(g => g.PostId == Id).ToList();
             ViewData["tag"] = db.tbl_Tag.ToList();
-            return View(db.tbl_Post.Find(Id));
+            return View(db.tbl_Post.FirstOrDefault(g=>g.ID==Id&& g.IsActive == true && g.IsDelete == false));
         }
 
         public ActionResult XemTruoc()
         {
             return View();
         }
-
+        [ChildActionOnly]
+        public PartialViewResult Footer()
+        {
+            var footer = db.tbl_Footer.FirstOrDefault();
+            return PartialView(footer);
+        }
+        [ChildActionOnly]
+        public ContentResult Logo()
+        {
+            var footer = db.tbl_Footer.FirstOrDefault();
+            var logoUrl = !string.IsNullOrEmpty(footer?.Logo) ? footer.Logo : "/css-moi/logo_luat.png";
+            return Content(logoUrl);
+        }
     }
 }
